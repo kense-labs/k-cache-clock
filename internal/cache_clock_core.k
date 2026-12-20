@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_clock_core;
 
 import std;
 
