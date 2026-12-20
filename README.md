@@ -1,6 +1,6 @@
 # k-cache-clock
 
-K0688 · 时钟淘汰 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0688 · 时钟淘汰 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 二次机会 CLOCK 时钟淘汰算法，指针环形扫描清零引用位并选出首个 ref==0 槽位作为受害者并推进指针。
 
@@ -11,7 +11,7 @@ K0688 · 时钟淘汰 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_clock;`：
 
 ```sh
-k add kense-labs/k-cache-clock --version "^0.1.0"
+k add kense-labs/k-cache-clock --version "^0.1.1"
 k lock
 k audit
 ```
