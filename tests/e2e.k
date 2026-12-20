@@ -14,5 +14,10 @@ fn main() {
     let bad = cache_clock::next_victim(bad_clk);
     assert(!bad.ok && bad.rc == 1);
     assert(cache_clock::clock_diagnostic(bad.rc) == "invalid clock ring capacity or hand position");
+    // edge coverage
+    var clk2 = cache_clock::ClockRing { cap: 2, hand: 0, .. };
+    clk2.ref_bit[0] = true; clk2.ref_bit[1] = true;
+    let r2 = cache_clock::next_victim(clk2);
+    assert(r2.ok && r2.slot == 0 && r2.cleared == 2 && r2.next_hand == 1);
     print("E2E OK");
 }

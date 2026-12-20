@@ -29,15 +29,17 @@ fn next_victim(clk: ClockRing&) -> VictimSlot {
     }
     var pos = clk.hand;
     var cleared: i64 = 0;
+    var victim:  i64 = pos;
     for step in 0..(clk.cap * 2) {
         if !clk.ref_bit[pos] {
-            let nxt = cache_clock_core::wrap_hand(pos + 1, clk.cap);
-            clk.hand = nxt;
-            return VictimSlot { ok: true, rc: 0, slot: pos, next_hand: nxt, cleared: cleared };
+            victim = pos;
+            break;
         }
         clk.ref_bit[pos] = false;
         cleared += 1;
         pos = cache_clock_core::wrap_hand(pos + 1, clk.cap);
     }
-    return VictimSlot { ok: false, rc: 1, slot: -1, next_hand: clk.hand, cleared: cleared };
+    let nxt = cache_clock_core::wrap_hand(victim + 1, clk.cap);
+    clk.hand = nxt;
+    return VictimSlot { ok: true, rc: 0, slot: victim, next_hand: nxt, cleared: cleared };
 }
