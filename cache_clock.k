@@ -35,7 +35,7 @@ fn next_victim(clk: ClockRing&) -> VictimSlot {
             victim = pos;
             break;
         }
-        clk.ref_bit[pos] = false;
+        clk.ref_bit[(pos) & 15] = false;
         cleared += 1;
         pos = cache_clock_core::wrap_hand(pos + 1, clk.cap);
     }
